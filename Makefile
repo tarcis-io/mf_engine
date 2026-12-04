@@ -1,5 +1,5 @@
 # Developer convenience targets. Install the dev tooling first:
-#     pip install -e ".[data,dev]"
+#     pip install -e ".[dev]"
 #
 # `make check` runs lint, type-check, and tests together.
 
@@ -9,8 +9,8 @@ help:  ## Show this help
 	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) \
 		| awk 'BEGIN {FS = ":.*?## "}; {printf "  %-12s %s\n", $$1, $$2}'
 
-install:  ## Editable install with data + dev extras
-	pip install -e ".[data,dev]"
+install:  ## Editable install with dev extras
+	pip install -e ".[dev]"
 
 test:  ## Run the test suite
 	pytest

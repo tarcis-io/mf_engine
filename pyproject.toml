@@ -22,13 +22,15 @@ classifiers = [
     "Typing :: Typed",
     "Intended Audience :: Science/Research",
 ]
-# No hard runtime dependencies yet: the base package is pure stdlib. Concrete
-# processors that need pandas/openpyxl should declare them via extras below.
-dependencies = []
+# Required runtime dependencies. The processors are built on pandas (and numpy,
+# which pandas also uses), so both are hard dependencies — importing the package
+# requires them.
+dependencies = ["pandas>=2.0", "numpy>=1.24"]
 
 [project.optional-dependencies]
-# Dependencies used by data-processing concrete processors.
-data = ["pandas>=2.0", "openpyxl>=3.1"]
+# Excel read/write support for callers that load/save .xlsx via pandas. No
+# module imports openpyxl directly, so it stays optional.
+excel = ["openpyxl>=3.1"]
 # Developer tooling.
 dev = [
     "pytest>=9.2.0",
@@ -102,8 +104,8 @@ warn_unused_ignores = true
 warn_return_any = true
 no_implicit_optional = true
 
-# pandas is optional (the `data` extra); don't fail type-checking of the base
-# package when its stubs aren't installed.
+# pandas' type stubs ship in the `dev` extra (pandas-stubs). Don't fail
+# type-checking when mypy is run in an environment without the stubs installed.
 [[tool.mypy.overrides]]
 module = ["pandas", "pandas.*"]
 ignore_missing_imports = true

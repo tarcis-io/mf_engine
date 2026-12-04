@@ -11,11 +11,12 @@ From the package directory (editable install for development):
 pip install -e .
 ```
 
-With the optional data-processing dependencies (pandas / openpyxl), used by
-concrete data processors:
+This installs the runtime dependencies (pandas and numpy) as well. For callers
+that read or write Excel files via pandas, install the optional `excel` extra
+(adds openpyxl):
 
 ```bash
-pip install -e ".[data]"
+pip install -e ".[excel]"
 ```
 
 ## Usage
@@ -84,9 +85,8 @@ The `GNPSProcessor` module docstring is the authoritative reference — it spell
 out the id matching, the deterministic best-per-feature pick, and the handling
 of blank ids and non-numeric scores.
 
-`GNPSProcessor` needs pandas — install the `data` extra. The base `Processor`
-and `import mf_engine` stay dependency-free; pandas is only loaded when a GNPS
-symbol is used.
+`GNPSProcessor` uses pandas internally, which is installed as a required
+dependency — no extra needed.
 
 ## Version
 
@@ -100,10 +100,10 @@ no metadata, so it falls back to `"0.0.0"`; install the package
 Install the dev tooling and run the checks:
 
 ```bash
-pip install -e ".[data,dev]"
-pytest                       # tests
-ruff check .                 # lint
-mypy                         # type-check (config in pyproject.toml drives what's checked)
+pip install -e ".[dev]"
+pytest                  # tests
+ruff check .            # lint
+mypy                    # type-check (config in pyproject.toml drives what's checked)
 ```
 
 Or run all three at once with the bundled `Makefile`:
@@ -125,9 +125,9 @@ mf_engine/                    # repository root
 │       ├── __init__.py       # exposes `Processor`, `__version__`
 │       ├── py.typed          # PEP 561 typing marker
 │       └── processors/
-│           ├── __init__.py   # exposes `Processor`; lazily exposes GNPS* + ANNOTATION_COLUMNS
+│           ├── __init__.py   # exposes `Processor`, GNPS* and ANNOTATION_COLUMNS
 │           ├── base.py       # the Processor ABC (stdlib only)
-│           └── gnps.py       # GNPSProcessor (needs pandas)
+│           └── gnps.py       # GNPSProcessor (uses pandas)
 └── tests/
     ├── test_processor.py     # the Processor ABC + package surface
     ├── test_gnps.py          # GNPSProcessor unit tests (hand-built cases)

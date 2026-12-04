@@ -95,9 +95,8 @@ def test_repr():
     assert repr(Bar(name="x")) == "Bar(name='x')"
 
 
-def test_processors_lazily_exposes_gnps_symbols():
-    # The processors subpackage stays import-light (no pandas at import time) and
-    # exposes the GNPS symbols on demand via PEP 562 __getattr__.
+def test_processors_exposes_gnps_symbols():
+    # The processors subpackage re-exports the GNPS symbols for convenient import.
     from mf_engine import processors
 
     for name in ("GNPSProcessor", "GNPSInput", "GNPSResult", "ANNOTATION_COLUMNS"):
@@ -105,7 +104,7 @@ def test_processors_lazily_exposes_gnps_symbols():
 
 
 def test_processors_unknown_attr_raises_attribute_error():
-    # The lazy __getattr__ must not swallow genuine typos / missing names.
+    # Accessing a name the subpackage doesn't define raises, as usual.
     from mf_engine import processors
 
     with pytest.raises(AttributeError):

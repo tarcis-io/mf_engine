@@ -17,6 +17,7 @@ from __future__ import annotations
 from pathlib import Path
 from typing import cast
 
+import pandas as pd
 import pytest
 
 from mf_engine.processors.gnps import (
@@ -24,8 +25,6 @@ from mf_engine.processors.gnps import (
     GNPSInput,
     GNPSProcessor,
 )
-
-pd = pytest.importorskip("pandas")
 
 FIXTURES = Path(__file__).parent / "fixtures"
 

@@ -12,9 +12,8 @@ from __future__ import annotations
 
 from importlib.metadata import PackageNotFoundError, version
 
-# Only the dependency-free base class is imported eagerly. Concrete processors
-# that need third-party libraries (e.g. GNPSProcessor needs pandas) are imported
-# from their own modules, so ``import mf_engine`` stays lightweight:
+# Only the base class is re-exported at the top level. Concrete processors live
+# in their own modules and are imported from there:
 #     from mf_engine.processors.gnps import GNPSProcessor
 from mf_engine.processors.base import Processor
 
