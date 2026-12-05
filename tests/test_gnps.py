@@ -712,3 +712,62 @@ def test_canonical_id_numpy_nan_is_missing():
     # A numpy NaN (what a blank numeric cell becomes) canonicalises to the missing
     # sentinel, like Python float('nan'), so the row is dropped not merged.
     assert _canonical_id(np.float64("nan")) is _MISSING_ID
+
+
+def test_text_feature_id_passes_through_verbatim():
+    # A records-in library sees ids from JSON/DB sources that are genuine text,
+    # not numeric strings (e.g. "FT_001", a UUID). Such an id is not parsed to a
+    # number: it stays a str in the emitted Feature ID, and still merges the same
+    # feature across all three tables into one row.
+    inp = GNPSInput(
+        annotations=[{"id": "FT_001", "compound_name": "MZ", "score": 0.5}],
+        feature_table=[
+            {"row ID": "FT_001", "row m/z": 300.0, "row retention time": 5.0}
+        ],
+        library=[{"#Scan#": "FT_001", "Compound_Name": "GN", "MQScore": 0.9}],
+    )
+    result = GNPSProcessor().process(inp)
+    assert len(result.annotations) == 1
+    row = result.annotations[0]
+    assert row["Feature ID"] == "FT_001"
+    assert isinstance(row["Feature ID"], str)  # verbatim, not coerced to a number
+    assert row["Compound MZmine"] == "MZ"      # annotations matched
+    assert row["Compound GNPS"] == "GN"        # library matched
+    assert row["m/z"] == pytest.approx(300.0)  # feature table matched
+
+
+def test_best_scoring_rows_from_both_sources_compose_in_one_row():
+    # A feature with TWO annotation rows AND TWO library rows. Each source's dedup
+    # is tested in isolation elsewhere; this pins that they compose in one
+    # process() call — the output pairs the MZmine winner with the GNPS winner,
+    # independently (the higher score of each source, not the same rank in both).
+    inp = GNPSInput(
+        annotations=[
+            {"id": 1, "compound_name": "MZ_low", "score": 0.1},
+            {"id": 1, "compound_name": "MZ_high", "score": 0.9},
+        ],
+        feature_table=[],
+        library=[
+            {"#Scan#": 1, "Compound_Name": "GN_low", "MQScore": 0.2},
+            {"#Scan#": 1, "Compound_Name": "GN_high", "MQScore": 0.8},
+        ],
+    )
+    result = GNPSProcessor().process(inp)
+    assert len(result.annotations) == 1
+    row = result.annotations[0]
+    assert row["Compound MZmine"] == "MZ_high"
+    assert row["Score MZmine"] == pytest.approx(0.9)
+    assert row["Compound GNPS"] == "GN_high"
+    assert row["Score GNPS"] == pytest.approx(0.8)
+
+
+def test_gnps_result_equality_is_by_annotations():
+    # GNPSResult is a dataclass, so two results compare equal iff their annotations
+    # are equal. Locks the value-equality in so a future refactor that sets
+    # eq=False or reorders fields can't silently break callers that compare results.
+    assert GNPSResult(annotations=[{"Feature ID": 1}]) == GNPSResult(
+        annotations=[{"Feature ID": 1}]
+    )
+    assert GNPSResult(annotations=[{"Feature ID": 1}]) != GNPSResult(
+        annotations=[{"Feature ID": 2}]
+    )

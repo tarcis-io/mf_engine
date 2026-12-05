@@ -25,7 +25,7 @@ classifiers = [
 # Required runtime dependencies. The processors are built on pandas (and numpy,
 # which pandas also uses), so both are hard dependencies — importing the package
 # requires them.
-dependencies = ["pandas>=2.0", "numpy>=1.24"]
+dependencies = ["numpy>=2.5.5", "pandas>=3.1.2"]
 
 [project.optional-dependencies]
 # Excel read/write support for callers that load/save .xlsx via pandas. No
@@ -37,7 +37,7 @@ dev = [
     "pytest-cov>=7.1.0",
     "ruff>=0.17.6",
     "mypy>=2.4.1",
-    "pandas-stubs>=3.1.0.261029",
+    "pandas-stubs>=3.1.2.261202",
 ]
 
 [project.urls]

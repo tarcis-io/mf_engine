@@ -15,7 +15,7 @@ skipping it silently.
 from __future__ import annotations
 
 from pathlib import Path
-from typing import cast
+from typing import Any, cast
 
 import pandas as pd
 import pytest
@@ -31,12 +31,31 @@ FIXTURES = Path(__file__).parent / "fixtures"
 _ANNOTATIONS_CSV = FIXTURES / "mzmine_annotations.csv"
 _FEATURE_TABLE_CSV = FIXTURES / "gnps_feature_table_reformated.csv"
 _LIBRARY_TSV = FIXTURES / "gnps_merged_results.tsv"
+# The raw, full-width MZmine export (~530 columns) — used only by the
+# column-ignoring test below, which feeds it as the feature_table input.
+_FULL_FEATURE_TABLE_CSV = FIXTURES / "mzmine_full_feature_table.csv"
 
 
-def _records(path: Path, *, sep: str = ",") -> list[dict]:
-    """Load a committed fixture as records; a missing one is a broken checkout."""
+def _records(path: Path, *, sep: str = ",", low_memory: bool = True) -> list[dict]:
+    """Load a committed fixture as records; a missing one is a broken checkout.
+
+    ``low_memory=False`` suppresses pandas' mixed-dtype chunking warning on very
+    wide files (it has no effect on the records handed to the processor).
+    """
     assert path.exists(), f"committed fixture missing: {path.name}"
-    return cast("list[dict]", pd.read_csv(path, sep=sep).to_dict("records"))
+    frame = pd.read_csv(path, sep=sep, low_memory=low_memory)
+    return cast("list[dict]", frame.to_dict("records"))
+
+
+def _num(value: Any) -> float:
+    """Coerce one scalar cell to float, non-numeric/blank -> NaN.
+
+    Typing the parameter ``Any`` sidesteps the stub gap at the call sites: the
+    raw ``dict.get`` values are ``Any | None``, which to_numeric's stubs reject
+    as a scalar even though it coerces them fine at runtime. The cast pins the
+    ``float`` return (to_numeric on an ``Any`` is itself ``Any``).
+    """
+    return cast(float, pd.to_numeric(value, errors="coerce"))
 
 
 @pytest.fixture(scope="module")
@@ -164,10 +183,10 @@ def test_best_scoring_annotation_kept_per_feature(
     # keep the highest MZmine score for each. Check it against the raw maxima.
     best_by_id: dict[int, float] = {}
     for rec in real_input.annotations:
-        score = pd.to_numeric(rec.get("score"), errors="coerce")
+        score = _num(rec.get("score"))
         if pd.isna(score):
             continue
-        fid = pd.to_numeric(rec.get("id"), errors="coerce")
+        fid = _num(rec.get("id"))
         if pd.isna(fid):
             continue
         fid = int(fid)
@@ -178,3 +197,25 @@ def test_best_scoring_annotation_kept_per_feature(
         if kept is None:
             continue
         assert kept == pytest.approx(best_by_id[row["Feature ID"]])
+
+
+def test_full_width_feature_table_is_ignored_down_to_the_schema() -> None:
+    # Feed the raw MZmine export (~530 columns) as the feature_table input,
+    # alongside the real annotations and library. Two contracts at integration
+    # scale: the output carries *exactly* ANNOTATION_COLUMNS (none of the hundreds
+    # of unmapped columns leak through), and the processor doesn't raise on a very
+    # wide frame. Note this export names its m/z / RT columns `mz` / `rt`, not the
+    # mapped `row m/z` / `row retention time`, so those outputs are blank here —
+    # exercising "a present-but-differently-named column yields blanks, not an
+    # error" on realistic input, rather than m/z being populated.
+    inp = GNPSInput(
+        annotations=_records(_ANNOTATIONS_CSV),
+        feature_table=_records(_FULL_FEATURE_TABLE_CSV, low_memory=False),
+        library=_records(_LIBRARY_TSV, sep="\t"),
+    )
+    rows = GNPSProcessor().process(inp).annotations
+    assert rows  # non-empty
+    for row in rows:
+        assert list(row.keys()) == ANNOTATION_COLUMNS  # exact schema, nothing extra
+        assert row["m/z"] is None       # 'row m/z' absent from this export -> blank
+        assert row["RT (min)"] is None  # 'row retention time' absent -> blank

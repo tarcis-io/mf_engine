@@ -115,24 +115,29 @@ make check        # lint + type-check + tests
 ## Layout
 
 ```
-mf_engine/                    # repository root
+mf_engine/                                    # repository root
 ├── pyproject.toml
 ├── README.md
 ├── LICENSE
 ├── Makefile
 ├── src/
-│   └── mf_engine/            # the importable package
-│       ├── __init__.py       # exposes `Processor`, `__version__`
-│       ├── py.typed          # PEP 561 typing marker
+│   └── mf_engine/                            # the importable package
+│       ├── __init__.py                       # exposes `Processor`, `__version__`
+│       ├── py.typed                          # PEP 561 typing marker
 │       └── processors/
-│           ├── __init__.py   # exposes `Processor`, GNPS* and ANNOTATION_COLUMNS
-│           ├── base.py       # the Processor ABC (stdlib only)
-│           └── gnps.py       # GNPSProcessor (uses pandas)
+│           ├── __init__.py                   # exposes `Processor`, GNPS* and ANNOTATION_COLUMNS
+│           ├── base.py                       # the Processor ABC (stdlib only)
+│           └── gnps.py                       # GNPSProcessor (uses pandas)
 └── tests/
-    ├── test_processor.py     # the Processor ABC + package surface
-    ├── test_gnps.py          # GNPSProcessor unit tests (hand-built cases)
-    ├── test_gnps_fixtures.py # GNPSProcessor integration tests (real exports)
-    └── fixtures/             # sample MZmine annotations + GNPS feature/library tables
+    ├── test_processor.py                     # the Processor ABC + package surface
+    ├── test_gnps.py                          # GNPSProcessor unit tests (hand-built cases)
+    ├── test_gnps_fixtures.py                 # GNPSProcessor integration tests (real exports)
+    └── fixtures/                             # sample MZmine + GNPS exports
+        ├── mzmine_annotations.csv            # MZmine annotations
+        ├── mzmine_full_feature_table.csv     # raw MZmine feature table
+        ├── mzmine_metadata.csv               # sample filename -> sample-type mapping
+        ├── gnps_feature_table_reformated.csv # GNPS feature table
+        └── gnps_merged_results.tsv           # GNPS library matches
 ```
 
 This uses the **src layout** so tests always run against the installed package,

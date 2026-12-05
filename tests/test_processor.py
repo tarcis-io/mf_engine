@@ -108,4 +108,6 @@ def test_processors_unknown_attr_raises_attribute_error():
     from mf_engine import processors
 
     with pytest.raises(AttributeError):
-        processors.NoSuchSymbol  # noqa: B018 - intentional attribute access
+        # The missing attribute is the point of the test, so both mypy's
+        # attr-defined and ruff's B018 (useless expression) are expected here.
+        processors.NoSuchSymbol  # type: ignore[attr-defined]  # noqa: B018
