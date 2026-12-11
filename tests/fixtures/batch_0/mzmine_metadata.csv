@@ -1,0 +1,77 @@
+Filename,ATTRIBUTE_Specie,ATTRIBUTE_Organ,ATTRIBUTE_Tipo,ATTRIBUTE_Combination,ATTRIBUTE_Genus,mzmine_sample_type
+MeOH_ext.mzML,Blank,Blank,Blank,Blank,Blank,blank
+MeOH_hex.mzML,Blank,Blank,Blank,Blank,Blank,blank
+MeOH_alk.mzML,Blank,Blank,Blank,Blank,Blank,blank
+VS-1.mzML,C. adenantherus,Leaf,EtOH,Conchocarpus_Leaf_Et,Conchocarpus,sample
+VS-2.mzML,C. adenantherus,Leaf,HEX,Conchocarpus_Leaf_Hex,Conchocarpus,sample
+VS-3.mzML,C. adenantherus,Leaf,AcOEt,Conchocarpus_Leaf_Alk,Conchocarpus,sample
+VS-4.mzML,C. adenantherus,Stem,EtOH,Conchocarpus_Stem_Et,Conchocarpus,sample
+VS-4-hex.mzML,C. adenantherus,Stem,HEX,Conchocarpus_Stem_Hex,Conchocarpus,sample
+VS-4-acoet.mzML,C. adenantherus,Stem,AcOEt,Conchocarpus_Stem_Alk,Conchocarpus,sample
+VS-7.mzML,C. fontanesianus,Leaf,EtOH,Conchocarpus_Leaf_Et,Conchocarpus,sample
+VS-8.mzML,C. fontanesianus,Leaf,HEX,Conchocarpus_Leaf_Hex,Conchocarpus,sample
+VS-9.mzML,C. fontanesianus,Leaf,AcOEt,Conchocarpus_Leaf_Alk,Conchocarpus,sample
+VS-10.mzML,C. fontanesianus,Stem,EtOH,Conchocarpus_Stem_Et,Conchocarpus,sample
+VS-11.mzML,C. fontanesianus,Stem,HEX,Conchocarpus_Stem_Hex,Conchocarpus,sample
+VS-12.mzML,C. fontanesianus,Stem,AcOEt,Conchocarpus_Stem_Alk,Conchocarpus,sample
+VS-13.mzML,C. longifolius,Leaf,EtOH,Conchocarpus_Leaf_Et,Conchocarpus,sample
+VS-14.mzML,C. longifolius,Leaf,HEX,Conchocarpus_Leaf_Hex,Conchocarpus,sample
+VS-15.mzML,C. longifolius,Leaf,AcOEt,Conchocarpus_Leaf_Alk,Conchocarpus,sample
+VS-16.mzML,C. longifolius,Stem,EtOH,Conchocarpus_Stem_Et,Conchocarpus,sample
+VS-16-hex.mzML,C. longifolius,Stem,HEX,Conchocarpus_Stem_Hex,Conchocarpus,sample
+VS-16-acoet.mzML,C. longifolius,Stem,AcOEt,Conchocarpus_Stem_Alk,Conchocarpus,sample
+VS-19.mzML,C. macrophyllus,Leaf,EtOH,Conchocarpus_Leaf_Et,Conchocarpus,sample
+VS-20.mzML,C. macrophyllus,Leaf,HEX,Conchocarpus_Leaf_Hex,Conchocarpus,sample
+VS-21.mzML,C. macrophyllus,Leaf,AcOEt,Conchocarpus_Leaf_Alk,Conchocarpus,sample
+VS-22.mzML,C. macrophyllus,Stem,EtOH,Conchocarpus_Stem_Et,Conchocarpus,sample
+VS-22-hex.mzML,C. macrophyllus,Stem,HEX,Conchocarpus_Stem_Hex,Conchocarpus,sample
+VS-22-acoet.mzML,C. macrophyllus,Stem,AcOEt,Conchocarpus_Stem_Alk,Conchocarpus,sample
+VS-24.mzML,C. ovatus,Stem,EtOH,Conchocarpus_Stem_Et,Conchocarpus,sample
+VS-24-hex.mzML,C. ovatus,Stem,HEX,Conchocarpus_Stem_Hex,Conchocarpus,sample
+VS-24-acoet.mzML,C. ovatus,Stem,AcOEt,Conchocarpus_Stem_Alk,Conchocarpus,sample
+VS-25.mzML,C. odoratissimus,Leaf,EtOH,Conchocarpus_Leaf_Et,Conchocarpus,sample
+VS-26.mzML,C. odoratissimus,Leaf,HEX,Conchocarpus_Leaf_Hex,Conchocarpus,sample
+VS-27.mzML,C. odoratissimus,Leaf,AcOEt,Conchocarpus_Leaf_Alk,Conchocarpus,sample
+VS-28.mzML,C. ovatus,Leaf,EtOH,Conchocarpus_Leaf_Et,Conchocarpus,sample
+VS-29.mzML,C. ovatus,Leaf,HEX,Conchocarpus_Leaf_Hex,Conchocarpus,sample
+VS-30.mzML,C. ovatus,Leaf,AcOEt,Conchocarpus_Leaf_Alk,Conchocarpus,sample
+VS-31.mzML,C. pentandrus,Leaf,EtOH,Conchocarpus_Leaf_Et,Conchocarpus,sample
+VS-32.mzML,C. pentandrus,Leaf,HEX,Conchocarpus_Leaf_Hex,Conchocarpus,sample
+VS-33.mzML,C. pentandrus,Leaf,AcOEt,Conchocarpus_Leaf_Alk,Conchocarpus,sample
+VS-34.mzML,C. pentandrus,Stem,EtOH,Conchocarpus_Stem_Et,Conchocarpus,sample
+VS-35.mzML,C. pentandrus,Stem,HEX,Conchocarpus_Stem_Hex,Conchocarpus,sample
+VS-36.mzML,C. pentandrus,Stem,AcOEt,Conchocarpus_Stem_Alk,Conchocarpus,sample
+VS-37.mzML,C. ruber,Leaf,EtOH,Conchocarpus_Leaf_Et,Conchocarpus,sample
+VS-38.mzML,C. ruber,Leaf,HEX,Conchocarpus_Leaf_Hex,Conchocarpus,sample
+VS-39.mzML,C. ruber,Leaf,AcOEt,Conchocarpus_Leaf_Alk,Conchocarpus,sample
+VS-40.mzML,C. ruber,Stem,EtOH,Conchocarpus_Stem_Et,Conchocarpus,sample
+VS-41.mzML,C. ruber,Stem,HEX,Conchocarpus_Stem_Hex,Conchocarpus,sample
+VS-42.mzML,C. ruber,Stem,AcOEt,Conchocarpus_Stem_Alk,Conchocarpus,sample
+VS-43.mzML,D. aff. cyrtantha,Leaf,EtOH,Dryades_Leaf_Et,Dryades,sample
+VS-44.mzML,D. aff. cyrtantha,Leaf,HEX,Dryades_Leaf_Hex,Dryades,sample
+VS-45.mzML,D. aff. cyrtantha,Leaf,AcOEt,Dryades_Leaf_Alk,Dryades,sample
+VS-46.mzML,D. aff. cyrtantha,Stem,EtOH,Dryades_Stem_Et,Dryades,sample
+VS-47.mzML,D. aff. cyrtantha,Stem,HEX,Dryades_Stem_Hex,Dryades,sample
+VS-48.mzML,D. aff. cyrtantha,Stem,AcOEt,Dryades_Stem_Alk,Dryades,sample
+VS-49.mzML,D. cyrtantha,Leaf,EtOH,Dryades_Leaf_Et,Dryades,sample
+VS-50.mzML,D. cyrtantha,Leaf,HEX,Dryades_Leaf_Hex,Dryades,sample
+VS-51.mzML,D. cyrtantha,Leaf,AcOEt,Dryades_Leaf_Alk,Dryades,sample
+VS-52.mzML,D. cyrtantha,Stem,EtOH,Dryades_Stem_Et,Dryades,sample
+VS-53.mzML,D. cyrtantha,Stem,HEX,Dryades_Stem_Hex,Dryades,sample
+VS-54.mzML,D. cyrtantha,Stem,AcOEt,Dryades_Stem_Alk,Dryades,sample
+VS-55.mzML,D. insignis,Leaf,EtOH,Dryades_Leaf_Et,Dryades,sample
+VS-56.mzML,D. insignis,Leaf,HEX,Dryades_Leaf_Hex,Dryades,sample
+VS-57.mzML,D. insignis,Leaf,AcOEt,Dryades_Leaf_Alk,Dryades,sample
+VS-58.mzML,D. insignis,Stem,EtOH,Dryades_Stem_Et,Dryades,sample
+VS-59.mzML,D. insignis,Stem,HEX,Dryades_Stem_Hex,Dryades,sample
+VS-60.mzML,D. insignis,Stem,AcOEt,Dryades_Stem_Alk,Dryades,sample
+VS-60-sob.mzML,D. insignis,Stem,AcOEt,Dryades_Stem_Alk,Dryades,sample
+VS-67.mzML,C. sp.,Leaf,EtOH,Conchocarpus_Leaf_Et,Conchocarpus,sample
+VS-67-hex.mzML,C. sp.,Leaf,HEX,Conchocarpus_Leaf_Hex,Conchocarpus,sample
+VS-67-acoet.mzML,C. sp.,Leaf,AcOEt,Conchocarpus_Leaf_Alk,Conchocarpus,sample
+VS-68.mzML,C. sp.,Stem,EtOH,Conchocarpus_Stem_Et,Conchocarpus,sample
+VS-68-hex.mzML,C. sp.,Stem,HEX,Conchocarpus_Stem_Hex,Conchocarpus,sample
+VS-68-acoet.mzML,C. sp.,Stem,AcOEt,Conchocarpus_Stem_Alk,Conchocarpus,sample
+VS-69.mzML,D. gaudichaudiana,Leaf,EtOH,Dryades_Leaf_Et,Dryades,sample
+VS-69-hex.mzML,D. gaudichaudiana,Leaf,HEX,Dryades_Leaf_Hex,Dryades,sample
+VS-69-acoet.mzML,D. gaudichaudiana,Leaf,AcOEt,Dryades_Leaf_Alk,Dryades,sample
